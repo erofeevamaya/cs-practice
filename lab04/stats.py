@@ -2,10 +2,6 @@
 
 
 def parse_record(line: str) -> dict:
-    """Разбирает строку 'город;температура;дата' в словарь.
-
-    Если строка негодная — возбуждает ValueError.
-    """
     parts = line.split(";")
 
     if len(parts) != 3:
@@ -13,7 +9,6 @@ def parse_record(line: str) -> dict:
 
     city, temp_str, date = parts
 
-    # Убираем пробелы вокруг значений
     city = city.strip()
     temp_str = temp_str.strip()
     date = date.strip()
@@ -23,7 +18,6 @@ def parse_record(line: str) -> dict:
     if date == "":
         raise ValueError(f"Пустая дата: {line!r}")
 
-    # Принимаем и точку, и запятую как десятичный разделитель
     temp_str = temp_str.replace(",", ".")
 
     try:
@@ -34,7 +28,6 @@ def parse_record(line: str) -> dict:
     return {"city": city, "temperature": temperature, "date": date}
 
 def read_valid(lines: list[str]) -> list[dict]:
-    """Разбирает строки журнала, пропуская пустые и негодные."""
     records = []
     for line in lines:
         if line.strip() == "":
@@ -46,7 +39,6 @@ def read_valid(lines: list[str]) -> list[dict]:
     return records
 
 def average_by_city(records: list[dict]) -> dict:
-    """Средняя температура по каждому городу, округлённая до десятых."""
     total = {}
     count = {}
 
@@ -62,10 +54,6 @@ def average_by_city(records: list[dict]) -> dict:
 
 
 def warmest_city(records: list[dict]) -> str:
-    """Город с наибольшей средней температурой.
-
-    При равенстве — первый по алфавиту.
-    """
     if not records:
         raise ValueError("Нет записей для анализа")
 
